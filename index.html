@@ -870,6 +870,61 @@ input[type=text]::placeholder { color: #6e5845; font-size: .85rem; }
 .modal-discount-badge .badge-fire { width: 23px; height: 23px; font-size: .85rem; }
 .modal-discount-badge .badge-amount { font-size: .82rem; font-weight: 800; letter-spacing: .05em; color: #fff; }
 
+.badge-stock-icon {
+  background: #fff;
+  border: 1px solid var(--borde-principal);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .74rem;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+.stock-badge-img {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  border: 1.5px solid var(--borde-principal);
+  color: #fff;
+  padding: 3px 10px 3px 3px;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  pointer-events: none;
+}
+.stock-badge-img .badge-amount {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+.modal-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 10px;
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  border: 1.5px solid var(--borde-principal);
+  color: #fff;
+  padding: 4px 12px 4px 4px;
+  vertical-align: middle;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  white-space: nowrap;
+}
+.modal-stock-badge .badge-stock-icon { width: 23px; height: 23px; font-size: .82rem; }
+.modal-stock-badge .badge-amount { font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+
 /* Vista Lista */
 .card.list-card {
   display: flex;
@@ -2335,7 +2390,6 @@ window.APP_DATA = {
     {code:'MO11',name:'Mochila',cat:'Mochila',price:600,medidas:'42x32x11 cm',emoji:'🎒',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/11/MO11-MOCHILA-DE-CUERO.webp'},
     {code:'MO14',name:'Vintage Grande',cat:'Mochila',price:680,medidas:'42×31×16 cm',emoji:'🎒',tiktok:'7661312779676044561',img:'https://barraleather.com/wp-content/uploads/2026/11/MO14-MOCHILA-DE-CUERO.webp'},
     {code:'MO05',name:'Mochila Manta',cat:'Mochila',liquidacion:true,price:220,priceOld:280,medidas:'38×24.5×16.5 cm',emoji:'🎒',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/11/MO05-MOCHILA-DE-CUERO.webp'},
-    {code:'MV04',name:'Maleta',cat:'Bolso de Viaje',liquidacion:true,price:550,priceOld:650,medidas:'52×26×24 cm',emoji:'🧳',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/11/MV04-BOLSO-DE-VIAJE-CUERO.webp'},
     {code:'CN01',name:'Canguro Mediano',cat:'Canguro',price:120,medidas:'32×12×6 cm',emoji:'👝',tiktok:'7614604872666615057',img:'https://barraleather.com/wp-content/uploads/2026/11/CN01-MORRAL-DE-CUERO.webp'},
     {code:'CN02 - Rosa',name:'Canguro',cat:'Canguro',liquidacion:true,price:109,priceOld:150,medidas:'23×17×9 cm',emoji:'👝',tiktok:'7277636755740708101',img:'https://barraleather.com/wp-content/uploads/2026/11/CN02-MORRAL-DE-CUERO-2.webp'},
     {code:'CN03',name:'Canguro',cat:'Canguro',liquidacion:true,price:139,priceOld:180,medidas:'30×15×7 cm',emoji:'👝',tiktok:'7277684451784543493',img:'https://barraleather.com/wp-content/uploads/2026/11/CN03-MORRAL-DE-CUERO.webp'},
@@ -2388,8 +2442,7 @@ window.APP_DATA = {
     {code:'TJ04',name:'Tarjetero',cat:'Tarjetero',price:45,medidas:'8.5×10 cm',emoji:'🪪',tiktok:'7410988312472702213',img:'https://barraleather.com/wp-content/uploads/2026/11/TJ04-TARJETERO-DE-CUERO.webp'},
     {code:'TJ05',name:'Tarjetero',cat:'Tarjetero',price:35,medidas:'10.5×7×2 cm',emoji:'🪪',tiktok:'7664674628568222993',img:'https://barraleather.com/wp-content/uploads/2026/11/TJ05-TARJETERO-DE-CUERO.webp'},
     {code:'TJ06',name:'Tarjetero',cat:'Tarjetero',liquidacion:true,price:35,priceOld:45,medidas:'8×11.2 cm',emoji:'🪪',tiktok:'7410991428739910917',img:'https://barraleather.com/wp-content/uploads/2026/12/TJ06-TARJETERO.webp'},
-    {code:'MV01',name:'Bolso',cat:'Bolso de Viaje',price:600,medidas:'36×28×19 cm',emoji:'🧳',tiktok:'7622057567786683664',img:'https://barraleather.com/wp-content/uploads/2026/11/MV01-BOLSO-DE-VIAJE-CUERO.webp'},
-    {code:'MV02',name:'Bolso viaje',cat:'Bolso de Viaje',price:650,medidas:'45×26×21.5 cm',emoji:'🧳',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/12/MV02-BOLSO-VIAJE.webp'},
+    {code:'MV01',name:'Bolso',cat:'Bolso de Viaje',price:600,stock:2,medidas:'36×28×19 cm',emoji:'🧳',tiktok:'7622057567786683664',img:'https://barraleather.com/wp-content/uploads/2026/11/MV01-BOLSO-DE-VIAJE-CUERO.webp'},
     {code:'MV03',name:'Bolso California',cat:'Bolso de Viaje',price:700,medidas:'53.5×37.5×23.5 cm',emoji:'🧳',tiktok:'7622401038313639184',img:'https://barraleather.com/wp-content/uploads/2026/11/MV03-BOLSO-DE-VIAJE-CUERO.webp'},
     {code:'MN01',name:'Maletín',cat:'Maletín',liquidacion:true,price:229,priceOld:280,medidas:'24×28×7 cm',emoji:'💼',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/11/MN01-MALETIN-DE-CUERO-2.webp'},
     {code:'MN04',name:'Maletín',cat:'Maletín',price:320,medidas:'34×25×7 cm',emoji:'💼',tiktok:'7276988812230790405',img:'https://barraleather.com/wp-content/uploads/2026/12/MN04-MALETIN.webp'},
@@ -2429,9 +2482,7 @@ window.APP_DATA = {
     {code:'ML12',name:'Morralito',cat:'Morral',price:300,medidas:'24.5×20.5×6.5 cm',emoji:'📁',tiktok:'7706638674284268821',img:'https://barraleather.com/wp-content/uploads/2026/11/ML12-MORRAL-DE-CUERO-CAMEL.webp'},
     {code:'ML13',name:'Morral',cat:'Morral',price:320,medidas:'25×33.5×7 cm',emoji:'📁',tiktok:'7277318730286124294',img:'https://barraleather.com/wp-content/uploads/2026/11/ML13-MORRAL-DE-CUERO.webp'},
     {code:'ML14',name:'Morral',cat:'Morral',price:320,medidas:'25×33.5×7 cm',emoji:'📁',tiktok:'7665484353492880641',img:'https://barraleather.com/wp-content/uploads/2026/11/ML14-MORRAL-DE-CUERO.webp'},
-    {code:'ML15',name:'Morral',cat:'Morral',liquidacion:true,price:299,priceOld:350,medidas:'33×25.5×7 cm',emoji:'📁',tiktok:null,img:'https://barraleather.com/wp-content/uploads/2026/12/ML15-MORRAL.webp'},
     {code:'ML20',name:'Morral',cat:'Morral',price:280,medidas:'22×29×7 cm',emoji:'📁',tiktok:'7396375561460894981',img:'https://barraleather.com/wp-content/uploads/2026/11/ML20-MORRAL-DE-CUERO-3.webp'},
-    {code:'LL01',name:'Llavero',cat:'Accesorio',liquidacion:true,price:5,priceOld:10,medidas:'7×5.5 cm',emoji:'🔑',tiktok:'7629867896281238805',img:'https://barraleather.com/wp-content/uploads/2026/11/LL01-LLAVERO-DE-CUERO.webp'},
     {code:'LL02',name:'Llavero',cat:'Accesorio',liquidacion:true,price:8,priceOld:15,medidas:'7×6 cm',emoji:'🔑',tiktok:'7629867896281238805',img:'https://barraleather.com/wp-content/uploads/2026/11/LL02-LLAVERO-DE-CUERO-2.webp'},
     {code:'LL03',name:'Llavero',cat:'Accesorio',price:15,medidas:'12×2.5 cm',emoji:'🔑',tiktok:'7629867896281238805',img:'https://barraleather.com/wp-content/uploads/2026/12/LL03-LLAVERO.webp'},
     {code:'LL04',name:'Llavero',cat:'Accesorio',price:35,medidas:'13×3.5 cm',emoji:'🔑',tiktok:'7629867896281238805',img:'https://barraleather.com/wp-content/uploads/2026/11/LL04-LLAVERO-DE-CUERO.webp'},
@@ -2781,12 +2832,15 @@ window.APP_DATA = {
       DOM.empty.style.display = 'none';
     }
 
+    const getStockLabel = p => (p.stock && p.stock > 0) ? (p.stock === 1 ? '¡Última unidad!' : `Solo ${p.stock} disponibles`) : '';
     const parts = [];
     if (viewMode === 'list'){
       DOM.grid.className = 'grid list-mode';
       list.forEach(p=>{
         const pi = p._idx;
         const hasVid = p.tiktok ? `<div class="video-badge" style="position:static;margin-left:8px">${VIDEO_SVG}<span>Video</span></div>` : '';
+        const stockText = getStockLabel(p);
+        const stockListBadge = stockText ? `<span class="modal-stock-badge" style="margin-left:0;padding:2px 8px 2px 2px;"><span class="badge-stock-icon" style="width:18px;height:18px;font-size:.68rem;" aria-hidden="true">⚡</span><span class="badge-amount" style="font-size:.66rem;">${stockText}</span></span>` : '';
         const ahorro = getAhorro(p);
         const priceBlock = isLiquidacion(p)
           ? `<div class="card-price"><span class="price-old">${p.priceOld ? `<s>${fmt(p.priceOld)}</s>` : ''}</span><span class="price-discount">${fmt(p.price)}</span></div>` +
@@ -2805,7 +2859,7 @@ window.APP_DATA = {
                 <div class="card-name">${esc(p.name)}</div>
                 <div class="card-medidas">${esc(p.medidas)}</div>
               </div>
-              <div class="list-info">${priceBlock}${hasVid}</div>
+              <div class="list-info">${priceBlock}${stockListBadge}${hasVid}</div>
             </div>
           </div>`
         );
@@ -2819,10 +2873,15 @@ window.APP_DATA = {
         const badge = isLiquidacion(p)
           ? `<div class="liq-badge-img"><span class="badge-fire" aria-hidden="true">🔥</span><span class="badge-amount">${ahorro > 0 ? `-S/ ${ahorro}` : 'OFERTA'}</span></div>`
           : '';
+        const stockText = getStockLabel(p);
+        const stockBadge = stockText
+          ? `<div class="stock-badge-img"><span class="badge-stock-icon" aria-hidden="true">⚡</span><span class="badge-amount">${stockText}</span></div>`
+          : '';
 
         parts.push(
           `<div class="card" tabindex="0" role="button" aria-label="${esc(p.name)} ${esc(p.code)}" data-idx="${pi}">
             <div class="card-img skeleton">
+              ${stockBadge}
               ${badge}
               <span class="card-emoji" aria-hidden="true">${p.emoji||'👜'}</span>
               <img data-src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"
@@ -2978,12 +3037,15 @@ window.APP_DATA = {
     if (DOM.mName) DOM.mName.textContent = p.name;
 
     const ahorro = getAhorro(p);
+    const stockBadgeModal = (p.stock && p.stock > 0)
+      ? `<span class="modal-stock-badge"><span class="badge-stock-icon" aria-hidden="true">⚡</span><span class="badge-amount">${p.stock === 1 ? '¡Última unidad!' : `Solo ${p.stock} disponibles`}</span></span>`
+      : '';
     if (DOM.mPrice) {
-      DOM.mPrice.innerHTML = isLiquidacion(p)
+      DOM.mPrice.innerHTML = (isLiquidacion(p)
         ? `<div class="modal-price-old">Precio normal: <s>${p.priceOld ? fmt(p.priceOld) : ''}</s></div>
            <span class="modal-price-discount">${fmt(p.price)}</span>
            <span class="modal-discount-badge"><span class="badge-fire" aria-hidden="true">🔥</span><span class="badge-amount">${ahorro > 0 ? `-S/ ${ahorro}` : 'LIQUIDACIÓN'}</span></span>`
-        : `<span class="modal-price-val">${fmt(p.price)}</span>`;
+        : `<span class="modal-price-val">${fmt(p.price)}</span>`) + stockBadgeModal;
     }
 
     if (DOM.mSpecs) {
