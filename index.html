@@ -37,6 +37,11 @@
   --texto-secundario: #4a3828;
   --rojo: #dc2626;
   --rojo-oscuro: #a81919;
+  --navidad-vino: #7a1c1c;
+  --navidad-vino-osc: #561212;
+  --navidad-pino: #163326;
+  --navidad-pino-osc: #0f241b;
+  --navidad-oro: #d4a84f;
   --wa: #25D366;
   --wa-hover: #1ebd5a;
   --trans-fast: .15s ease;
@@ -84,26 +89,26 @@ body.modal-open {
 }
 .skip-link:focus { top: 8px; }
 
-/* ── BARRAS SUPERIORES ── */
+/* ── BARRAS SUPERIORES (NAVIDAD ELEGANTE) ── */
 .topbar {
-  background: #d4cdc1;
+  background: var(--navidad-pino);
   padding: 9px 40px;
   text-align: center;
   font-size: .74rem;
-  letter-spacing: .25em;
-  color: var(--texto-principal);
+  letter-spacing: .22em;
+  color: #f7ecd4;
   text-transform: uppercase;
-  border-bottom: 1.5px solid var(--raya-divisoria);
+  border-bottom: 1.5px solid rgba(212, 168, 79, .45);
   font-weight: 600;
   transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
 
 .shipping-bar {
-  background: #2b1f14;
+  background: linear-gradient(90deg, var(--navidad-vino-osc) 0%, var(--navidad-vino) 50%, var(--navidad-vino-osc) 100%);
   padding: 11px 20px;
   text-align: center;
   font-size: .88rem;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   color: #fff;
   display: flex;
   align-items: center;
@@ -111,14 +116,14 @@ body.modal-open {
   gap: 10px;
   position: relative;
   z-index: 99;
-  border-bottom: 1.5px solid var(--raya-divisoria);
+  border-bottom: 1.5px solid var(--navidad-oro);
   transition: background-color .25s ease, border-color .25s ease;
 }
 .shipping-bar strong { font-weight: 700; font-size: .95rem; }
 
 /* ── HEADER ── */
 header {
-  background: #21170e;
+  background: var(--navidad-pino-osc);
   padding: 14px 40px;
   display: flex;
   flex-direction: column;
@@ -126,9 +131,30 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 20px rgba(0,0,0,.35);
-  border-bottom: 1.5px solid var(--borde-principal);
+  box-shadow: 0 4px 20px rgba(0,0,0,.38);
+  border-bottom: 1.5px solid var(--navidad-oro);
   transition: background-color .25s ease, border-color .25s ease;
+}
+.navidad-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 7px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12px 3.5px, #f6d57a 2.2px, transparent 3px),
+    radial-gradient(circle at 44px 3.5px, #e04f4f 2.2px, transparent 3px),
+    radial-gradient(circle at 76px 3.5px, #4aa878 2.2px, transparent 3px),
+    radial-gradient(circle at 108px 3.5px, #fff3c4 2.2px, transparent 3px);
+  background-size: 128px 7px;
+  background-repeat: repeat-x;
+  opacity: .92;
+  animation: lightsTwinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes lightsTwinkle {
+  0% { opacity: .72; filter: brightness(.95); }
+  100% { opacity: 1; filter: brightness(1.18); }
 }
 
 .header-top {
@@ -169,8 +195,8 @@ header {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: #332417;
-  border: 1.5px solid var(--borde-principal);
+  background: #1b3d2e;
+  border: 1.5px solid rgba(212, 168, 79, .65);
   border-radius: 20px;
   padding: 6px 14px;
   color: #fff;
@@ -185,18 +211,18 @@ header {
 }
 .theme-toggle-btn:hover {
   border-color: #fff;
-  background: #483321;
+  background: #24503c;
   transform: translateY(-1px);
 }
 .theme-toggle-icon { font-size: .95rem; line-height: 1; }
 
-/* ── HERO ── */
+/* ── HERO (NAVIDAD ELEGANTE + NIEVE SUAVE) ── */
 .hero {
-  background: linear-gradient(135deg, #24180f 0%, #3a2517 100%);
+  background: linear-gradient(135deg, #0f241b 0%, #192d22 48%, #471414 100%);
   padding: 44px 40px;
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--borde-principal);
+  border-bottom: 2px solid var(--navidad-oro);
   transition: background .25s ease, border-color .25s ease;
 }
 .hero::after {
@@ -207,8 +233,42 @@ header {
   width: 550px;
   height: 550px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 168, 79, .14) 0%, transparent 70%);
   pointer-events: none;
+}
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.snow-dot {
+  position: absolute;
+  top: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 235, .9) 0%, rgba(255, 250, 235, 0) 72%);
+  opacity: .55;
+  animation: snowFall linear infinite;
+}
+.snow-dot:nth-child(1) { left: 6%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -2s; }
+.snow-dot:nth-child(2) { left: 14%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: -7s; opacity: .45; }
+.snow-dot:nth-child(3) { left: 23%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -4s; }
+.snow-dot:nth-child(4) { left: 32%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -9s; opacity: .4; }
+.snow-dot:nth-child(5) { left: 41%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -1s; }
+.snow-dot:nth-child(6) { left: 50%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: -6s; opacity: .5; }
+.snow-dot:nth-child(7) { left: 59%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -3s; }
+.snow-dot:nth-child(8) { left: 68%; width: 5px; height: 5px; animation-duration: 16s; animation-delay: -10s; opacity: .42; }
+.snow-dot:nth-child(9) { left: 77%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -5s; }
+.snow-dot:nth-child(10) { left: 85%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: -8s; opacity: .48; }
+.snow-dot:nth-child(11) { left: 93%; width: 4px; height: 4px; animation-duration: 10.5s; animation-delay: -2.5s; }
+.snow-dot:nth-child(12) { left: 28%; width: 5px; height: 5px; animation-duration: 13.5s; animation-delay: -11s; opacity: .35; }
+@keyframes snowFall {
+  0% { transform: translate3d(0, -10px, 0); }
+  50% { transform: translate3d(12px, 210px, 0); }
+  100% { transform: translate3d(-8px, 440px, 0); }
 }
 
 .hero-inner {
@@ -242,10 +302,10 @@ header {
   gap: 10px;
 }
 .eyebrow-pill {
-  background: #3a2718;
-  border: 1px solid #63462f;
-  color: #fff;
-  padding: 3px 9px;
+  background: var(--navidad-vino);
+  border: 1px solid var(--navidad-oro);
+  color: #fff7e6;
+  padding: 4px 10px;
   border-radius: 3px;
   font-size: .65rem;
   letter-spacing: .15em;
@@ -262,10 +322,10 @@ header {
 }
 .hero-title em {
   font-style: italic;
-  color: #fff;
+  color: #fff7e6;
   text-decoration: underline;
   text-underline-offset: 6px;
-  text-decoration-color: #8c6b4e;
+  text-decoration-color: var(--navidad-oro);
 }
 
 .hero-desc {
@@ -282,12 +342,12 @@ header {
   gap: 32px;
   margin-top: 8px;
   padding-top: 16px;
-  border-top: 1.5px solid var(--raya-divisoria);
+  border-top: 1px solid rgba(212, 168, 79, .4);
   flex-wrap: wrap;
 }
 .stat-item { display: flex; flex-direction: column; }
 .stat-num { font-size: 1.9rem; color: #fff; font-weight: 700; line-height: 1.1; }
-.stat-label { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: #d8cebf; margin-top: 4px; }
+.stat-label { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: #e8dcc6; margin-top: 4px; }
 
 .hero-right {
   position: relative;
@@ -303,7 +363,7 @@ header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  border-bottom: 1.5px solid var(--raya-divisoria);
+  border-bottom: 1px solid rgba(212, 168, 79, .4);
   padding-bottom: 8px;
 }
 .cat-grid-title {
@@ -320,11 +380,11 @@ header {
   content: '';
   width: 8px;
   height: 8px;
-  background: #c68642;
+  background: var(--navidad-oro);
   border-radius: 50%;
   display: inline-block;
 }
-.cat-grid-sub { font-size: .65rem; color: #d8cebf; letter-spacing: .1em; text-transform: uppercase; }
+.cat-grid-sub { font-size: .65rem; color: #e8dcc6; letter-spacing: .1em; text-transform: uppercase; }
 
 /* ── CUADRÍCULA DE CATEGORÍAS ── */
 .cat-grid {
@@ -341,10 +401,10 @@ header {
   justify-content: center;
   gap: 6px;
   padding: 12px 6px 10px;
-  background: #2a1c11;
-  border: 1.5px solid var(--borde-principal);
+  background: rgba(15, 36, 27, .88);
+  border: 1.5px solid rgba(212, 168, 79, .36);
   cursor: pointer;
-  transition: background .18s, border-color .18s, color .18s;
+  transition: background .18s, border-color .18s, color .18s, box-shadow .18s;
   font-size: .6rem;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -355,27 +415,28 @@ header {
   border-radius: 4px;
 }
 .cat-tile span { color: #ffffff !important; }
-.cat-tile:hover { background: #3e2a1b; border-color: var(--borde-principal); color: #fff !important; }
+.cat-tile:hover { background: #1e4433; border-color: var(--navidad-oro); color: #fff !important; }
 
 .cat-tile.active {
-  background: var(--borde-principal);
-  border-color: var(--borde-principal);
-  color: #fff !important;
+  background: #f5f1eb;
+  border-color: var(--navidad-oro);
+  color: var(--navidad-pino-osc) !important;
   font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
 }
-.cat-tile.active span { color: #fff !important; }
+.cat-tile.active span { color: var(--navidad-pino-osc) !important; }
 .cat-tile.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px;
-  height: 2px;
-  background: #fff;
+  width: 24px;
+  height: 3px;
+  background: var(--navidad-vino);
   border-radius: 2px;
 }
-.cat-tile:focus-visible { outline: 2px solid var(--borde-principal); outline-offset: 2px; }
+.cat-tile:focus-visible { outline: 2px solid var(--navidad-oro); outline-offset: 2px; }
 
 /* Estilo para los Iconos SVG de categoría */
 .cat-tile-icon {
@@ -407,24 +468,6 @@ header {
   font-size: .65rem;
 }
 .cat-tile.tile-wide .cat-tile-icon svg { width: 20px; height: 20px; }
-
-.cat-tile[data-cat="Liquidacion"] {
-  background: linear-gradient(135deg, rgba(220,38,38,.45) 0%, rgba(168,25,25,.35) 100%);
-  border-color: var(--rojo);
-  color: #ffffff !important;
-}
-.cat-tile[data-cat="Liquidacion"]:hover {
-  background: linear-gradient(135deg, rgba(220,38,38,.65) 0%, rgba(168,25,25,.55) 100%);
-  border-color: #ff5555;
-  color: #fff !important;
-}
-.cat-tile[data-cat="Liquidacion"].active {
-  background: var(--rojo);
-  border-color: var(--rojo);
-  color: #fff !important;
-  font-weight: 700;
-}
-.cat-tile[data-cat="Liquidacion"].active span { color: #fff !important; }
 
 /* ── BARRA DE FILTROS ── */
 .filter-bar {
@@ -475,7 +518,7 @@ header {
 }
 .search-clear-btn:hover { color: var(--texto-principal); }
 .search-icon {
-  background: var(--borde-principal);
+  background: var(--navidad-pino);
   width: 46px;
   height: 46px;
   display: flex;
@@ -527,7 +570,7 @@ input[type=text]::placeholder { color: #6e5845; font-size: .85rem; }
   gap: 8px;
 }
 .sort-btn:hover { background: #ece6dc; }
-.sort-btn.active { background: var(--borde-principal); color: #fff; }
+.sort-btn.active { background: var(--navidad-vino); border-color: var(--navidad-vino); color: #fff; }
 .sort-btn svg {
   width: 14px;
   height: 14px;
@@ -561,7 +604,7 @@ input[type=text]::placeholder { color: #6e5845; font-size: .85rem; }
   justify-content: center;
 }
 .view-btn:hover:not(.active) { background: #ece6dc; }
-.view-btn.active { background: var(--borde-principal); color: #fff; }
+.view-btn.active { background: var(--navidad-pino); color: #fff; }
 .view-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
 .btn-limpiar {
@@ -836,8 +879,8 @@ input[type=text]::placeholder { color: #6e5845; font-size: .85rem; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--rojo) 100%);
-  border: 1.5px solid var(--borde-principal);
+  background: linear-gradient(135deg, var(--navidad-vino-osc) 0%, var(--rojo) 100%);
+  border: 1.5px solid var(--navidad-oro);
   color: #fff;
   padding: 3px 10px 3px 3px;
   border-radius: 20px;
@@ -858,8 +901,8 @@ input[type=text]::placeholder { color: #6e5845; font-size: .85rem; }
   align-items: center;
   gap: 7px;
   margin-left: 12px;
-  background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--rojo) 100%);
-  border: 1.5px solid var(--borde-principal);
+  background: linear-gradient(135deg, var(--navidad-vino-osc) 0%, var(--rojo) 100%);
+  border: 1.5px solid var(--navidad-oro);
   color: #fff;
   padding: 4px 12px 4px 4px;
   vertical-align: middle;
@@ -1314,10 +1357,10 @@ body:not(.dark-theme) .wa-float {
 
 /* ── SECCIÓN TESTIMONIOS ── */
 .trust-section {
-  background: #d4cdc1;
+  background: #d8d0c2;
   padding: 48px 40px;
-  border-top: 2px solid var(--borde-principal);
-  border-bottom: 2px solid var(--borde-principal);
+  border-top: 2px solid var(--navidad-oro);
+  border-bottom: 2px solid var(--navidad-oro);
   transition: background-color .25s ease, border-color .25s ease;
 }
 .trust-title {
@@ -1349,10 +1392,10 @@ body:not(.dark-theme) .wa-float {
 .trust-sub { font-size: .72rem; color: var(--texto-secundario); letter-spacing: .05em; margin-top: 4px; font-weight: 600; }
 
 /* ── SECCIÓN MAPA ── */
-.map-section { background: #21170e; padding: 48px 40px; border-bottom: 2px solid var(--borde-principal); }
+.map-section { background: var(--navidad-pino); padding: 48px 40px; border-bottom: 2px solid rgba(212, 168, 79, .45); }
 .map-title { font-size: 1.4rem; font-weight: 600; color: #fff; text-align: center; margin-bottom: 6px; }
-.map-subtitle { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: #d8cebf; text-align: center; margin-bottom: 24px; }
-.map-wrap { max-width: 860px; margin: 0 auto; border: 2px solid var(--borde-principal); overflow: hidden; }
+.map-subtitle { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: #e8dcc6; text-align: center; margin-bottom: 24px; }
+.map-wrap { max-width: 860px; margin: 0 auto; border: 2px solid rgba(212, 168, 79, .55); overflow: hidden; }
 .map-wrap iframe { width: 100%; height: 360px; border: none; display: block; filter: grayscale(15%) contrast(1.05); }
 .map-actions { margin-top: 14px; text-align: center; }
 .map-actions a {
@@ -1360,7 +1403,7 @@ body:not(.dark-theme) .wa-float {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1.5px solid #fff;
+  border: 1.5px solid var(--navidad-oro);
   color: #fff;
   text-decoration: none;
   font-size: .72rem;
@@ -1369,14 +1412,14 @@ body:not(.dark-theme) .wa-float {
   transition: all .2s ease;
   font-weight: 600;
 }
-.map-actions a:hover { background: #fff; color: #21170e; }
+.map-actions a:hover { background: var(--navidad-oro); color: var(--navidad-pino-osc); }
 
 /* ── FOOTER ── */
-footer { background: #1a120b; padding: 48px 40px 32px; text-align: center; border-top: 2px solid var(--borde-principal); }
+footer { background: var(--navidad-pino-osc); padding: 48px 40px 32px; text-align: center; border-top: 2px solid var(--navidad-oro); }
 footer img { height: 46px; width: auto; max-width: 180px; object-fit: contain; margin-bottom: 16px; display: inline-block; }
-footer p { font-size: .78rem; color: #d8cebf; letter-spacing: .08em; line-height: 1.8; margin-bottom: 4px; }
+footer p { font-size: .78rem; color: #e8dcc6; letter-spacing: .08em; line-height: 1.8; margin-bottom: 4px; }
 footer a { color: #fff; text-decoration: none; }
-.ftcopy { display: block; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--borde-principal); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: #9c8874; }
+.ftcopy { display: block; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(212, 168, 79, .3); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: #c4b59b; }
 
 /* ── BOTÓN FLOTANTE Y TOAST ── */
 .wa-float {
@@ -1488,63 +1531,63 @@ body.dark-theme {
 }
 
 body.dark-theme .topbar {
-  background: #0d0d0d !important;
-  color: #ffffff !important;
-  border-bottom: 1.5px solid #222222 !important;
+  background: #091710 !important;
+  color: #f7ecd4 !important;
+  border-bottom: 1.5px solid rgba(212, 168, 79, .35) !important;
 }
 
 body.dark-theme .shipping-bar {
-  background: #141414 !important;
-  border-bottom: 1.5px solid #222222 !important;
+  background: linear-gradient(90deg, #330b0b 0%, #521212 50%, #330b0b 100%) !important;
+  border-bottom: 1.5px solid rgba(212, 168, 79, .55) !important;
   color: #ffffff !important;
 }
 
 body.dark-theme header {
-  background: #000000 !important;
-  border-bottom: 1.5px solid #222222 !important;
+  background: #06100b !important;
+  border-bottom: 1.5px solid rgba(212, 168, 79, .6) !important;
 }
 
 body.dark-theme .theme-toggle-btn {
-  background: #171717 !important;
-  border-color: #383838 !important;
+  background: #141a16 !important;
+  border-color: rgba(212, 168, 79, .55) !important;
   color: #ffffff !important;
 }
 body.dark-theme .theme-toggle-btn:hover {
-  background: #262626 !important;
+  background: #1f2b24 !important;
   border-color: #ffffff !important;
 }
 
 body.dark-theme .hero {
-  background: #050505 !important;
-  border-bottom: 2px solid #222222 !important;
+  background: linear-gradient(135deg, #050f0a 0%, #0d1912 50%, #240909 100%) !important;
+  border-bottom: 2px solid rgba(212, 168, 79, .45) !important;
 }
 
 body.dark-theme .hero-eyebrow { color: #ffffff !important; }
 body.dark-theme .eyebrow-pill {
-  background: #1a1a1a !important;
-  border-color: #444444 !important;
-  color: #ffffff !important;
+  background: #4e1111 !important;
+  border-color: #d4a84f !important;
+  color: #fff7e6 !important;
 }
 body.dark-theme .hero-title { color: #ffffff !important; }
-body.dark-theme .hero-desc { color: #d0d0d0 !important; }
-body.dark-theme .hero-stats { border-top: 1px solid #222222 !important; }
+body.dark-theme .hero-desc { color: #d6d0c4 !important; }
+body.dark-theme .hero-stats { border-top: 1px solid rgba(212, 168, 79, .3) !important; }
 body.dark-theme .stat-num { color: #ffffff !important; }
-body.dark-theme .stat-label { color: #aaaaaa !important; }
+body.dark-theme .stat-label { color: #c2b8a6 !important; }
 
-body.dark-theme .cat-grid-header { border-bottom: 1px solid #222222 !important; }
+body.dark-theme .cat-grid-header { border-bottom: 1px solid rgba(212, 168, 79, .3) !important; }
 body.dark-theme .cat-grid-title { color: #ffffff !important; }
-body.dark-theme .cat-grid-title::before { background: #ffffff !important; }
-body.dark-theme .cat-grid-sub { color: #aaaaaa !important; }
+body.dark-theme .cat-grid-title::before { background: #d4a84f !important; }
+body.dark-theme .cat-grid-sub { color: #c2b8a6 !important; }
 
 body.dark-theme .cat-tile {
   background: #121212 !important;
-  border: 1.5px solid #282828 !important;
+  border: 1.5px solid #2c2c2c !important;
   color: #ffffff !important;
 }
 body.dark-theme .cat-tile span { color: #ffffff !important; }
 body.dark-theme .cat-tile:hover {
-  background: #222222 !important;
-  border-color: #ffffff !important;
+  background: #1f2621 !important;
+  border-color: #d4a84f !important;
   color: #ffffff !important;
 }
 
@@ -1555,23 +1598,6 @@ body.dark-theme .cat-tile.active {
 }
 body.dark-theme .cat-tile.active span { color: #000000 !important; }
 body.dark-theme .cat-tile.active::after { background: #000000 !important; }
-
-body.dark-theme .cat-tile[data-cat="Liquidacion"] {
-  background: #1c0a0a !important;
-  border-color: #dc2626 !important;
-  color: #ff5555 !important;
-}
-body.dark-theme .cat-tile[data-cat="Liquidacion"]:hover {
-  background: #2e0f0f !important;
-  border-color: #ff4444 !important;
-  color: #ffffff !important;
-}
-body.dark-theme .cat-tile[data-cat="Liquidacion"].active {
-  background: #dc2626 !important;
-  border-color: #dc2626 !important;
-  color: #ffffff !important;
-}
-body.dark-theme .cat-tile[data-cat="Liquidacion"].active span { color: #ffffff !important; }
 
 /* ── BARRA DE FILTROS EN MODO NOCHE (TEXTO BLANCO NÍTIDO) ── */
 body.dark-theme .filter-bar {
@@ -1828,9 +1854,9 @@ body.dark-theme .ship-agency-badge {
   color: #000000 !important;
 }
 
-body.dark-theme .map-section { background: #000000 !important; border-bottom: 2px solid #222222 !important; }
-body.dark-theme .map-wrap { border: 2px solid #333333 !important; }
-body.dark-theme footer { background: #000000 !important; border-top: 2px solid #222222 !important; color: #cccccc !important; }
+body.dark-theme .map-section { background: #06100b !important; border-bottom: 2px solid rgba(212, 168, 79, .3) !important; }
+body.dark-theme .map-wrap { border: 2px solid rgba(212, 168, 79, .4) !important; }
+body.dark-theme footer { background: #040b08 !important; border-top: 2px solid rgba(212, 168, 79, .4) !important; color: #cccccc !important; }
 body.dark-theme .ftcopy { border-top: 1px solid #1e1e1e !important; color: #777777 !important; }
 body.dark-theme .back-to-top {
   background: #222222 !important;
@@ -1973,6 +1999,7 @@ body.dark-theme .back-to-top {
 
 @media(prefers-reduced-motion:reduce){
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .hero-snow { display: none; }
   html { scroll-behavior: auto; }
 }
   </style>
@@ -2008,9 +2035,9 @@ body.dark-theme .back-to-top {
   <a href="#grid" class="skip-link">Ir al catálogo de productos</a>
 
   <!-- TOP BAR & AVISO DE ENVÍO -->
-  <div class="topbar">Envíos diarios a todo el Perú</div>
+  <div class="topbar">🎄 Edición Navidad · Envíos diarios a todo el Perú</div>
   <div class="shipping-bar">
-    <span>🚚 <strong>Envíos a todo el Perú</strong></span>
+    <span>🎁 <strong>Envíos navideños a todo el Perú</strong> · Regala cuero genuino</span>
   </div>
 
   <!-- HEADER -->
@@ -2024,20 +2051,26 @@ body.dark-theme .back-to-top {
           <span class="theme-toggle-icon" id="themeIcon">🌙</span>
           <span id="themeText">Noche</span>
         </button>
-        <div class="header-right">Catálogo 2026</div>
+        <div class="header-right">🎄 Navidad 2026</div>
       </div>
     </div>
+    <div class="navidad-lights" aria-hidden="true"></div>
   </header>
 
   <!-- HERO SECTION -->
   <section class="hero" aria-label="Presentación">
+    <div class="hero-snow" aria-hidden="true">
+      <span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span>
+      <span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span>
+      <span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span><span class="snow-dot"></span>
+    </div>
     <div class="hero-inner">
       <div class="hero-left">
         <div class="hero-eyebrow">
-          <span class="eyebrow-pill">COLECCIÓN 2026</span>
+          <span class="eyebrow-pill">🎄 ESPECIAL NAVIDAD 2026</span>
           <span>ARTE & ESTILO PERUANO</span>
         </div>
-        <h1 class="hero-title">Diseño artesanal,<br><em>arte peruano.</em></h1>
+        <h1 class="hero-title">Regala diseño artesanal,<br><em>arte peruano.</em></h1>
         <p class="hero-desc">Artículos de cuero 100% genuino hechos a mano en Perú. Calidad, estilo y durabilidad para tu día a día.</p>
         
         <div class="hero-stats">
@@ -2263,7 +2296,7 @@ body.dark-theme .back-to-top {
       <a href="https://wa.me/51901046082" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:rgba(37,211,102,.2);border:1.5px solid rgba(37,211,102,.6);color:#fff;text-decoration:none;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;">💬 WhatsApp</a>
       <a href="https://barraleather.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#1a1a1a;border:1.5px solid #333;color:#fff;text-decoration:none;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;">🌐 Web</a>
     </div>
-    <p>Catálogo 2026</p>
+    <p>Catálogo Navidad 2026</p>
     <span class="ftcopy">© 2026 Barra Arte & Estilo · Todos los derechos reservados</span>
   </footer>
 
