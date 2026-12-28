@@ -47,3 +47,11 @@ header{background:#111;border-bottom:0;box-shadow:none;padding:15px 40px}
 @media(max-width:900px){.hero{padding:42px 24px 54px}.hero-inner{gap:38px}.hero-right{box-shadow:10px 10px 0 #f2c400;padding:20px}.hero-title{font-size:clamp(2.7rem,6vw,4rem)}}
 @media(max-width:700px){header{padding:12px 18px}.hero{padding:37px 18px 48px}.hero-inner{grid-template-columns:1fr;gap:34px}.hero-title{font-size:clamp(2.75rem,11vw,4.2rem)}.hero-right{margin-right:10px;padding:16px;box-shadow:10px 10px 0 #f2c400}.cat-grid-sub{display:none}.hero-stats{gap:20px}.filter-bar{padding:14px 18px}.grid{padding:20px 18px 32px;gap:12px}}
 
+
+/* Contraste en la ficha y el pie de página. */
+.m-recs-label{color:#171717}
+footer p,footer .ftcopy{color:#d4d4d4}
+footer .footer-link-btn{background:#fff;color:#171717;border-color:#f2c400}
+footer .footer-link-btn:hover{background:#f2c400;color:#111}
+footer .footer-link-btn.wa-btn{background:#075b37;color:#fff;border-color:#19ce6a}
+footer .footer-link-btn.wa-btn:hover{background:#087b48;color:#fff}
