@@ -1,0 +1,49 @@
+/* Vista previa local: identidad BARRA en amarillo, negro y blanco. */
+:root{--fondo-pagina:#f4f4f1;--fondo-cabecera:#101010;--fondo-filtros:#fff;--fondo-tarjeta:#fff;--fondo-pill:#f5f5f2;--borde-oro:#f2c400;--borde-oro-suave:#deded8;--texto-principal:#171717;--texto-secundario:#555;--precio-oferta:#171717;--acento:#f2c400;--acento-osc:#171717;--shadow-sm:0 4px 16px #0000000b;--shadow-lg:0 14px 30px #00000020}
+body{background:#f4f4f1;color:#171717}
+.topbar{background:#f2c400;color:#111;border:0;padding:8px 20px;letter-spacing:.12em}
+header{background:#111;border-bottom:0;box-shadow:none;padding:15px 40px}
+.header-right{background:#252525;color:#fff;border:1px solid #5c5c5c}
+.hero{background:#111;color:#fff;border:0;padding:62px 40px 68px}
+.hero::after{width:660px;height:660px;right:-180px;top:-160px;background:radial-gradient(circle,#f2c40028 0%,transparent 65%)}
+.hero-sparkles{display:none}
+.hero-inner{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.hero-eyebrow{gap:12px;color:#d6d6d6;margin-bottom:22px;letter-spacing:.12em}
+.eyebrow-pill{background:#f2c400;border:0;color:#111;border-radius:4px;padding:8px 12px;letter-spacing:.09em}
+.eyebrow-emoji{background:#111;color:#fff;border-radius:50%}
+.hero-title{font-size:clamp(3rem,5vw,5.1rem);line-height:.98;letter-spacing:-.035em;margin-bottom:23px;max-width:650px}
+.hero-title em{color:#f2c400;text-decoration:none}
+.hero-desc{color:#d8d8d8;line-height:1.75;font-size:1rem;max-width:520px;margin-bottom:28px}
+.hero-stats{border-top:1px solid #444;gap:36px;padding-top:23px}
+.stat-num{color:#fff}.stat-label{color:#c8c8c8}
+.hero-right{background:#fff;color:#111;padding:26px;border-radius:6px;box-shadow:18px 18px 0 #f2c400}
+.cat-grid-header{border-bottom:1px solid #ddd;margin-bottom:16px;padding-bottom:15px}
+.cat-grid-title{color:#111}.cat-grid-title::before{background:#f2c400}.cat-grid-sub{color:#666}
+.cat-grid{gap:8px}
+.cat-tile,.cat-tile span{background:#f6f6f3;border-color:#deded8;color:#111;border-radius:4px}
+.cat-tile:hover,.cat-tile:hover span{background:#fff8cc;color:#111;border-color:#f2c400}
+.cat-tile.active,.cat-tile.active span{background:#f2c400;border-color:#e5bb00;color:#111;box-shadow:none}
+.filter-bar{background:#fff;border-bottom:1px solid #deded8;padding-top:18px;padding-bottom:18px}
+.search-wrap,.results-info{background:#f8f8f6;border-color:#dadad4}
+.results-info b{color:#111}
+.grid{background:#f4f4f1;gap:20px;padding-top:32px}
+.card{border:1px solid #e5e5df;border-radius:5px;box-shadow:0 4px 16px #0000000b}
+.card:hover{border-color:#d4b21b;box-shadow:0 15px 30px #0000001a}
+.card-img{border-bottom:1px solid #ededed;background:#fff}
+.card-body{background:#fff;padding:16px 17px 18px}
+.card-code{color:#777}.card-name,.card-price{color:#161616}
+.card-footer{border-top:1px solid #e8e8e2}
+.card-hover-label{background:#f2c400;color:#111;border:0;border-radius:4px}
+.video-badge{background:#111;border:0}
+.price-discount{color:#111!important}
+.header-right{background:#252525;color:#fff}
+.eyebrow-pill,.cat-tile.active,.cat-tile.active span,.sort-btn.active,.media-label.active{background:#f2c400;color:#111}
+.stock-badge-img,.modal-stock-badge{background:#111;border-color:#f2c400}
+.liq-badge-img,.modal-discount-badge{background:#f2c400;border-color:#111;color:#111}
+.liq-badge-img .badge-amount,.modal-discount-badge .badge-amount{color:#111}
+.ship-agency-badge{background:#f2c400;color:#111}
+.promo-right{background:#111}
+.promo-cta-btn{background:#f2c400;color:#111}
+@media(max-width:900px){.hero{padding:42px 24px 54px}.hero-inner{gap:38px}.hero-right{box-shadow:10px 10px 0 #f2c400;padding:20px}.hero-title{font-size:clamp(2.7rem,6vw,4rem)}}
+@media(max-width:700px){header{padding:12px 18px}.hero{padding:37px 18px 48px}.hero-inner{grid-template-columns:1fr;gap:34px}.hero-title{font-size:clamp(2.75rem,11vw,4.2rem)}.hero-right{margin-right:10px;padding:16px;box-shadow:10px 10px 0 #f2c400}.cat-grid-sub{display:none}.hero-stats{gap:20px}.filter-bar{padding:14px 18px}.grid{padding:20px 18px 32px;gap:12px}}
+
